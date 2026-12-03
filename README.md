@@ -147,6 +147,4 @@ Use the following profile to test and demonstrate the system:
 
 ---
 
-## 🎓 College ML Viva Summary
 
-> *"ScholarMitra AI is a content-based scholarship recommendation system that first applies rule-based eligibility filtering and then uses TF-IDF and cosine similarity to rank scholarships according to their similarity with a student's profile."*
