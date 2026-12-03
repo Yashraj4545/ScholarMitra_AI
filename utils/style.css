@@ -1,0 +1,606 @@
+/* ====================================================================
+   ScholarMitra AI - Clean Human-Designed UI
+   Visual System:
+     Primary:          #4F46E5 (Indigo)
+     Secondary:        #2563EB (Blue)
+     Background:       #F6F8FC (Soft Light Gray)
+     Sidebar:          #181F38 (Dark Navy)
+     Cards:            #FFFFFF (Crisp White)
+     Text Primary:     #172033 (Dark Navy Text)
+     Text Secondary:   #667085 (Slate Gray)
+     Borders:          #E2E8F0 (Subtle Border)
+     Success:          #059669 (Emerald Green)
+     Warning:          #D97706 (Amber)
+==================================================================== */
+
+/* 1. Global Page Background & Typography */
+.stApp {
+    background-color: #F6F8FC !important;
+    color: #172033 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.main {
+    background-color: #F6F8FC !important;
+}
+
+.main .block-container {
+    max-width: 1100px;
+    padding-top: 1.5rem;
+    padding-bottom: 3.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* 2. Hide Streamlit Deploy Button, Three Dots Menu (#MainMenu), and Footer */
+#MainMenu,
+.stDeployButton,
+[data-testid="stDeployButton"],
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+button[title*="Deploy"],
+button[aria-label="Manage app"],
+button[aria-label="Main menu"],
+footer {
+    visibility: hidden !important;
+    display: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+/* Hide default Streamlit multipage navigation */
+[data-testid="stSidebarNav"] {
+    display: none !important;
+}
+
+/* 3. Dark Navy Sidebar (Authenticated Mode Only) */
+section[data-testid="stSidebar"] {
+    background-color: #181F38 !important;
+    border-right: 1px solid #232B4A !important;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #CBD5E1;
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding-top: 1.5rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+section[data-testid="stSidebar"] hr {
+    border: none;
+    border-top: 1px solid #283154;
+    margin: 0.75rem 0;
+}
+
+/* Sidebar navigation buttons */
+section[data-testid="stSidebar"] div.stButton > button {
+    width: 100%;
+    text-align: left;
+    background-color: transparent !important;
+    color: #CBD5E1 !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    font-size: 0.92rem !important;
+    font-weight: 500 !important;
+    padding: 0.6rem 0.85rem !important;
+    margin-bottom: 0.25rem !important;
+    transition: all 0.15s ease-in-out !important;
+}
+
+section[data-testid="stSidebar"] div.stButton > button:hover {
+    background-color: #242E54 !important;
+    color: #FFFFFF !important;
+}
+
+/* Active navigation item - Solid Indigo #4F46E5 */
+section[data-testid="stSidebar"] div.stButton > button[kind="primary"] {
+    background-color: #4F46E5 !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    border-color: #4F46E5 !important;
+}
+
+/* 4. Clean White Cards with Subtle Borders */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    padding: 1.25rem !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    margin-bottom: 1rem !important;
+}
+
+/* 5. Primary and Secondary Action Buttons */
+div.stButton > button[kind="primary"] {
+    background-color: #4F46E5 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    padding: 0.55rem 1.25rem !important;
+    transition: background-color 0.15s ease !important;
+}
+
+div.stButton > button[kind="primary"]:hover {
+    background-color: #4338CA !important;
+}
+
+div.stButton > button[kind="secondary"] {
+    background-color: #FFFFFF !important;
+    color: #172033 !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+}
+
+div.stButton > button[kind="secondary"]:hover {
+    background-color: #F8FAFC !important;
+    border-color: #CBD5E1 !important;
+}
+
+/* 6. Form Inputs & Selectboxes */
+div[data-baseweb="input"] input,
+div[data-baseweb="select"] {
+    border-radius: 8px !important;
+    border-color: #CBD5E1 !important;
+    font-size: 0.95rem !important;
+}
+
+div[data-baseweb="input"] input:focus {
+    border-color: #4F46E5 !important;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2) !important;
+}
+
+/* 7. Metric Cards */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+    padding: 0.85rem 1rem !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #667085 !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.03em !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #172033 !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+}
+
+/* 8. Progress Bars */
+div[data-testid="stProgress"] > div > div > div > div {
+    background: #4F46E5 !important;
+    border-radius: 8px !important;
+}
+
+div[data-testid="stProgress"] > div {
+    background-color: #E2E8F0 !important;
+    border-radius: 8px !important;
+    height: 8px !important;
+}
+
+/* 9. Success / Info Alert Callouts */
+div[data-testid="stAlert"] {
+    border-radius: 8px !important;
+    border: none !important;
+    padding: 0.8rem 1rem !important;
+}
+
+div[data-testid="stAlert"][data-test-color="success"] {
+    background-color: #ECFDF5 !important;
+    color: #065F46 !important;
+    border-left: 4px solid #059669 !important;
+}
+
+div[data-testid="stAlert"][data-test-color="info"] {
+    background-color: #EEF2FF !important;
+    color: #3730A3 !important;
+    border-left: 4px solid #4F46E5 !important;
+}
+
+div[data-testid="stAlert"][data-test-color="warning"] {
+    background-color: #FFFBEB !important;
+    color: #92400E !important;
+    border-left: 4px solid #D97706 !important;
+}
+
+/* 10. Human-Designed Badges & Tags */
+.sm-tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background-color: #F1F5F9;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    margin-right: 0.35rem;
+}
+
+.sm-eligible-badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background-color: #ECFDF5;
+    color: #059669;
+    border: 1px solid #A7F3D0;
+}
+
+.sm-ineligible-badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background-color: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+}
+
+.sm-status-saved {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background-color: #FFFBEB;
+    color: #D97706;
+    border: 1px solid #FDE68A;
+}
+
+.sm-status-started {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background-color: #EFF6FF;
+    color: #2563EB;
+    border: 1px solid #BFDBFE;
+}
+
+.sm-status-submitted {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background-color: #ECFDF5;
+    color: #059669;
+    border: 1px solid #A7F3D0;
+}
+
+/* 11. Application Progress Stepper (Human-Designed Horizontal Stepper) */
+.sm-stepper-box {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0.65rem 1rem;
+    margin: 0.5rem 0;
+}
+
+.sm-stepper-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+}
+
+.sm-stepper-track {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+    margin: 0.2rem 0;
+}
+
+.sm-step-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.sm-step-item.completed {
+    color: #059669;
+}
+
+.sm-step-item.active {
+    color: #4F46E5;
+}
+
+.sm-step-item.pending {
+    color: #94A3B8;
+}
+
+.sm-step-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.sm-step-dot.completed {
+    background-color: #059669;
+    box-shadow: 0 0 0 2px #A7F3D0;
+}
+
+.sm-step-dot.active {
+    background-color: #4F46E5;
+    box-shadow: 0 0 0 2px #C7D2FE;
+}
+
+.sm-step-dot.pending {
+    background-color: #CBD5E1;
+}
+
+.sm-step-line {
+    flex-grow: 1;
+    height: 2px;
+    margin: 0 8px;
+    background-color: #E2E8F0;
+}
+
+.sm-step-line.completed {
+    background-color: #059669;
+}
+
+.sm-step-line.active {
+    background-color: #4F46E5;
+}
+
+/* Incomplete Profile Card */
+.sm-profile-incomplete-card {
+    background-color: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+/* 12. Welcome Page Balanced Screen-Fit & Professional EdTech Styling */
+.main:has(.sm-welcome-root) .block-container {
+    max-width: 1240px !important;
+    padding-top: 1.15rem !important;
+    padding-bottom: 1.15rem !important;
+    padding-left: 2.25rem !important;
+    padding-right: 2.25rem !important;
+    overflow-x: hidden !important;
+}
+
+/* Header container styling */
+.sm-header-wrap {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+}
+
+.sm-header-divider {
+    border-top: 1px solid #E2E8F0;
+    margin: 0.65rem 0 1.25rem 0;
+}
+
+/* Vertically center Hero columns */
+.main:has(.sm-welcome-root) [data-testid="stHorizontalBlock"]:has(.sm-hero-left) {
+    align-items: center !important;
+}
+
+/* Eyebrow badge / label */
+.sm-eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4F46E5;
+    margin-bottom: 0.45rem;
+}
+
+/* Hero Heading */
+.sm-hero-heading {
+    font-size: 42px;
+    font-weight: 700;
+    color: #172033;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem 0;
+}
+
+/* Hero Description */
+.sm-hero-desc {
+    font-size: 15.5px;
+    color: #667085;
+    line-height: 1.5;
+    margin: 0 0 1.25rem 0;
+    max-width: 520px;
+}
+
+/* Right-Side ML Workflow Card (Compact ~280-320px wide, ~250-290px high) */
+.sm-workflow-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 0.95rem 1.15rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    width: 100%;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sm-workflow-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #F1F5F9;
+    margin-bottom: 0.55rem;
+}
+
+.sm-workflow-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #172033;
+}
+
+.sm-workflow-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sm-workflow-step {
+    display: flex;
+    align-items: center;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    padding: 0.35rem 0.65rem;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.sm-workflow-step-active {
+    background: #EEF2FF;
+    border-color: #C7D2FE;
+    color: #3730A3;
+}
+
+.sm-step-num {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: #475569;
+    font-size: 10.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.sm-step-num-active {
+    background: #4F46E5;
+    color: #FFFFFF;
+}
+
+.sm-step-label {
+    flex-grow: 1;
+}
+
+.sm-workflow-arrow {
+    text-align: center;
+    font-size: 10px;
+    line-height: 1;
+    color: #94A3B8;
+    margin: 1px 0;
+}
+
+.sm-workflow-footer {
+    margin-top: 0.5rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.sm-workflow-status {
+    display: inline-flex;
+    align-items: center;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #059669;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+}
+
+.sm-status-check {
+    margin-right: 4px;
+    font-weight: 700;
+}
+
+/* Feature Cards (Equal width & height, 145-165px) */
+.sm-feature-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 11px !important;
+    padding: 1.15rem 1.25rem !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    min-height: 145px !important;
+    max-height: 165px !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.sm-feature-card:hover {
+    border-color: #CBD5E1 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06) !important;
+}
+
+.sm-feature-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.45rem;
+}
+
+.sm-feature-icon-box {
+    width: 32px;
+    height: 32px;
+    background: #EEF2FF;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sm-feature-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #172033;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.sm-feature-desc {
+    font-size: 13.5px;
+    color: #667085;
+    line-height: 1.45;
+    margin: 0;
+}
+
+
+
+
+

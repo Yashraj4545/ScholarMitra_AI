@@ -1,0 +1,766 @@
+/* ====================================================================
+   ScholarMitra - Landing / Welcome & Auth Stylesheet
+   Design System:
+   - Primary: Deep Purple / Violet (#5B4EE8)
+   - Background: Very light lavender/blue (#EEF0FF)
+   - Surface: White (#FFFFFF) with rounded corners (16px) & subtle border
+   - Typography: Plus Jakarta Sans (Headings) & Inter (Body)
+   - Clean, modern, student-friendly, lots of whitespace
+   ==================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --navy: #1E1E4F;
+    --primary: #5B4EE8;
+    --primary-hover: #4A3FD0;
+    --bg: #EEF0FF;
+    --surface: #FFFFFF;
+    --border: #D8DBF5;
+    --text: #1F2340;
+    --muted: #4B5070;
+    --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* 1. Global Page Background & Font */
+html, body, .stApp, .main {
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: var(--font-body) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 2. Hide Streamlit Chrome on Landing and Auth Pages */
+#MainMenu,
+header[data-testid="stHeader"],
+footer,
+[data-testid="stSidebar"],
+[data-testid="collapsedControl"],
+.stSkillsNudge,
+div[class*="stSkillsNudge"],
+[data-testid="stSkillsNudge"] {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* 3. Streamlit Container Reset */
+.stMainBlockContainer,
+.block-container,
+[data-testid="stMainBlockContainer"],
+[data-testid="block-container"],
+section.stMain .block-container,
+.main .block-container {
+    max-width: 100% !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+}
+
+.stAppViewContainer,
+[data-testid="stAppViewContainer"],
+section.stMain,
+[data-testid="stMain"] {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.stMainBlockContainer > [data-testid="stVerticalBlock"] > div:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Hide empty markdown/style element containers so flex gap doesn't push the header down */
+.element-container:has(style),
+.stElementContainer:has(style),
+.element-container:has(.sm-landing-root),
+.stElementContainer:has(.sm-landing-root),
+div[data-testid="element-container"]:has(style) {
+    display: none !important;
+    position: absolute !important;
+    height: 0 !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 4. Top White Header Bar */
+.st-key-sm_header_outer,
+div[class*="st-key-sm_header_outer"] {
+    width: 100% !important;
+    background-color: var(--surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+    margin-top: 0 !important;
+    margin-bottom: clamp(6px, 1.4vh, 12px) !important;
+    box-sizing: border-box !important;
+}
+
+.st-key-sm_header_inner,
+div[class*="st-key-sm_header_inner"] {
+    max-width: 1140px !important;
+    min-height: 54px !important;
+    margin: 0 auto !important;
+    padding: 6px 24px !important;
+    box-sizing: border-box !important;
+}
+
+/* Header Left: Graduation Cap + ScholarMitra */
+.sm-header-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 40px;
+}
+
+.sm-header-logo-text {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.4px;
+    line-height: 1;
+    font-family: var(--font-heading);
+}
+
+/* Header Logo Link */
+.sm-header-logo-link {
+    display: inline-flex;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: opacity 0.15s ease;
+}
+
+.sm-header-logo-link:hover {
+    opacity: 0.88;
+}
+
+/* Header Buttons: Login (Outlined) & Register (Filled Primary) */
+.st-key-landing_login button,
+div[class*="st-key-landing_login"] button,
+.st-key-nav_login_from_reg button,
+div[class*="st-key-nav_login_from_reg"] button,
+.st-key-nav_login_active button,
+div[class*="st-key-nav_login_active"] button {
+    background-color: #EEF0FF !important;
+    background: #EEF0FF !important;
+    border: 1.5px solid #5B4EE8 !important;
+    color: #5B4EE8 !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    padding: 6px 14px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    transition: all 0.15s ease !important;
+}
+
+.st-key-landing_login button:hover,
+div[class*="st-key-landing_login"] button:hover,
+.st-key-nav_login_from_reg button:hover,
+div[class*="st-key-nav_login_from_reg"] button:hover {
+    background-color: #E2E6FF !important;
+    background: #E2E6FF !important;
+    border-color: #4A3FD0 !important;
+    color: #4A3FD0 !important;
+}
+
+.st-key-landing_login button p,
+.st-key-landing_login button span,
+.st-key-nav_login_from_reg button p,
+.st-key-nav_login_active button p {
+    color: #5B4EE8 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+.st-key-landing_register button,
+div[class*="st-key-landing_register"] button,
+.st-key-nav_reg_from_login button,
+div[class*="st-key-nav_reg_from_login"] button,
+.st-key-nav_reg_active button,
+div[class*="st-key-nav_reg_active"] button {
+    background-color: #5B4EE8 !important;
+    background: #5B4EE8 !important;
+    border: 1.5px solid #5B4EE8 !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    padding: 6px 16px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    transition: all 0.15s ease !important;
+}
+
+.st-key-landing_register button:hover,
+div[class*="st-key-landing_register"] button:hover,
+.st-key-nav_reg_from_login button:hover,
+div[class*="st-key-nav_reg_from_login"] button:hover {
+    background-color: #4A3FD0 !important;
+    background: #4A3FD0 !important;
+    border-color: #4A3FD0 !important;
+    color: #FFFFFF !important;
+}
+
+.st-key-landing_register button p,
+.st-key-landing_register button span,
+.st-key-nav_reg_from_login button p,
+.st-key-nav_reg_active button p {
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+/* 5. Hero Container (Centered max-width: 1140px) */
+.st-key-sm_hero_container,
+div[class*="st-key-sm_hero_container"] {
+    max-width: 1140px !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+    box-sizing: border-box !important;
+}
+
+/* Hero Left: Three-Line Heading & Subtitle */
+.sm-hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 0;
+}
+
+.sm-hero-heading {
+    font-size: clamp(36px, 3.8vw, 48px);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 0 0 14px 0;
+    font-family: var(--font-heading);
+}
+
+.sm-hero-desc {
+    font-size: clamp(16px, 1.3vw, 18px);
+    color: var(--muted);
+    max-width: 440px;
+    line-height: 1.5;
+    margin: 0 0 26px 0;
+    font-family: var(--font-body);
+    font-weight: 500;
+}
+
+/* Hero CTA Button: Get Started → */
+.st-key-get_started button,
+div[class*="st-key-get_started"] button,
+.st-key-get_started button[kind="primary"],
+div[class*="st-key-get_started"] button[kind="primary"] {
+    background-color: #5B4EE8 !important;
+    background: #5B4EE8 !important;
+    color: #FFFFFF !important;
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+    padding: 12px 30px !important;
+    border-radius: 30px !important;
+    border: none !important;
+    box-shadow: 0 4px 16px rgba(91, 78, 232, 0.30) !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    width: auto !important;
+    min-height: 46px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.st-key-get_started button:hover,
+div[class*="st-key-get_started"] button:hover {
+    background-color: #4A3FD0 !important;
+    background: #4A3FD0 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px) !important;
+}
+
+.st-key-get_started button p,
+div[class*="st-key-get_started"] button p,
+.st-key-get_started button span {
+    color: #FFFFFF !important;
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+/* Hero Right: Flat Illustration */
+.sm-hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.sm-hero-img {
+    width: 100%;
+    max-width: clamp(250px, 28vw, 365px);
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(91, 78, 232, 0.09);
+    display: block;
+    object-fit: contain;
+}
+
+/* 6. Footer (Clean, elegant, properly spaced, never clipped) */
+.st-key-sm_footer_container,
+div[class*="st-key-sm_footer_container"] {
+    max-width: 1140px !important;
+    margin: clamp(14px, 2.5vh, 26px) auto 0 auto !important;
+    padding: 14px 24px 20px 24px !important;
+    border-top: 1px solid var(--border) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+
+/* Fix Streamlit negative bottom margin on markdown paragraphs */
+.st-key-sm_footer_container div[data-testid="stMarkdownContainer"] > p,
+.st-key-sm_footer_container .stMarkdown p,
+.st-key-sm_footer_container p {
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+}
+
+.st-key-sm_footer_container .stElementContainer,
+.st-key-sm_footer_container .stMarkdown,
+.st-key-sm_footer_container div[data-testid="stMarkdownContainer"] {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+}
+
+.sm-landing-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    width: 100%;
+}
+
+.sm-landing-footer-brand {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--navy) !important;
+    font-family: var(--font-heading) !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    letter-spacing: -0.01em;
+}
+
+.sm-landing-footer-sub {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: #64748B !important;
+    font-family: var(--font-body) !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+}
+
+/* ====================================================================
+   7. Clean Modern Centered Auth Cards (Login & Register)
+   ==================================================================== */
+
+.st-key-sm_login_card_wrap,
+div[class*="st-key-sm_login_card_wrap"],
+.st-key-sm_reg_card_wrap,
+div[class*="st-key-sm_reg_card_wrap"] {
+    background: #FFFFFF !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 28px rgba(30, 30, 79, 0.05) !important;
+    padding: 14px 26px 12px 26px !important;
+    box-sizing: border-box !important;
+    margin-top: clamp(2px, 0.8vh, 6px) !important;
+    margin-bottom: 6px !important;
+    width: 100% !important;
+}
+
+/* Tighter gap between form elements inside card */
+.st-key-sm_login_card_wrap div[data-testid="stVerticalBlock"],
+.st-key-sm_reg_card_wrap div[data-testid="stVerticalBlock"] {
+    gap: 0.25rem !important;
+}
+
+.st-key-sm_login_card_wrap .element-container:has(.sm-auth-card-title),
+.st-key-sm_reg_card_wrap .element-container:has(.sm-auth-card-title),
+.st-key-sm_login_card_wrap .stElementContainer:has(.sm-auth-card-title),
+.st-key-sm_reg_card_wrap .stElementContainer:has(.sm-auth-card-title) {
+    margin-bottom: 2px !important;
+}
+
+.sm-auth-card-title {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    text-align: center;
+    margin: 0 0 1px 0;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.sm-auth-card-sub {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #64748B;
+    text-align: center;
+    margin: 0 0 4px 0;
+    line-height: 1.25;
+}
+
+/* Streamlit Input Styling inside Auth Cards */
+.st-key-sm_login_card_wrap .stTextInput,
+.st-key-sm_reg_card_wrap .stTextInput {
+    margin-bottom: 0 !important;
+}
+
+.st-key-sm_login_card_wrap .stTextInput label,
+.st-key-sm_reg_card_wrap .stTextInput label {
+    min-height: auto !important;
+    margin-bottom: 1px !important;
+    padding: 0 !important;
+}
+
+.st-key-sm_login_card_wrap .stTextInput label p,
+.st-key-sm_reg_card_wrap .stTextInput label p {
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: #1E1E4F !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    font-family: var(--font-body) !important;
+}
+
+.st-key-sm_login_card_wrap div[data-baseweb="input"],
+.st-key-sm_reg_card_wrap div[data-baseweb="input"],
+.st-key-sm_login_card_wrap div[data-testid="stTextInputRootElement"],
+.st-key-sm_reg_card_wrap div[data-testid="stTextInputRootElement"] {
+    height: 34px !important;
+    min-height: 34px !important;
+    border-radius: 8px !important;
+}
+
+.st-key-sm_login_card_wrap .stTextInput input,
+.st-key-sm_reg_card_wrap .stTextInput input {
+    background-color: #FFFFFF !important;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 8px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    font-size: 13px !important;
+    color: #1E1E4F !important;
+    font-family: var(--font-body) !important;
+    padding: 0 10px !important;
+    transition: all 0.15s ease !important;
+}
+
+.st-key-sm_login_card_wrap div[data-testid="InputInstructions"],
+.st-key-sm_reg_card_wrap div[data-testid="InputInstructions"] {
+    display: none !important;
+}
+
+/* Checkbox Remember Me */
+.st-key-login_remember label p {
+    font-size: 12px !important;
+    color: #4B5070 !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+}
+
+/* Forgot Password Pure Text Link */
+.st-key-login_forgot_btn,
+div[class*="st-key-login_forgot_btn"] {
+    text-align: right !important;
+}
+
+.st-key-login_forgot_btn button,
+.st-key-login_forgot_btn button[kind="secondary"],
+.st-key-login_forgot_btn button:hover,
+.st-key-login_forgot_btn button:focus,
+.st-key-login_forgot_btn button:active,
+div[class*="st-key-login_forgot_btn"] button,
+div[class*="st-key-login_forgot_btn"] button[kind="secondary"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    outline: none !important;
+    color: #5B4EE8 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    padding: 0 !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    line-height: 22px !important;
+    float: right !important;
+    margin-left: auto !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+}
+
+.st-key-login_forgot_btn button:hover {
+    text-decoration: underline !important;
+    color: #4A3FD0 !important;
+    background: transparent !important;
+}
+
+.st-key-login_forgot_btn button p,
+.st-key-login_forgot_btn button span {
+    color: #5B4EE8 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+/* Primary Auth Buttons (Login → & Create Account →) */
+.st-key-login_submit button,
+div[class*="st-key-login_submit"] button,
+.st-key-reg_submit button,
+div[class*="st-key-reg_submit"] button {
+    background-color: #5B4EE8 !important;
+    background: #5B4EE8 !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    border-radius: 9px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 7px 18px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    box-shadow: 0 4px 12px rgba(91, 78, 232, 0.25) !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    margin-top: 1px !important;
+}
+
+.st-key-login_submit button:hover,
+div[class*="st-key-login_submit"] button:hover,
+.st-key-reg_submit button:hover,
+div[class*="st-key-reg_submit"] button:hover {
+    background-color: #4A3FD0 !important;
+    background: #4A3FD0 !important;
+    transform: translateY(-1px) !important;
+}
+
+.st-key-login_submit button p,
+.st-key-login_submit button span,
+.st-key-reg_submit button p,
+.st-key-reg_submit button span {
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+}
+
+/* Divider: "──────── OR ────────" */
+.sm-auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 6px 0 !important;
+    color: #8C94A6;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    font-family: var(--font-body);
+}
+
+.sm-auth-divider::before,
+.sm-auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border);
+}
+
+.sm-auth-divider span {
+    padding: 0 10px;
+    color: #8C94A6;
+    font-size: 10.5px;
+}
+
+/* Google Sign-In Button with multi-color SVG icon */
+.st-key-login_google button,
+.st-key-login_google button[kind="secondary"],
+div[class*="st-key-login_google"] button,
+div[class*="st-key-login_google"] button[kind="secondary"],
+.st-key-reg_google button,
+.st-key-reg_google button[kind="secondary"],
+div[class*="st-key-reg_google"] button,
+div[class*="st-key-reg_google"] button[kind="secondary"] {
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 9px !important;
+    color: #1F2340 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+}
+
+.st-key-login_google button:hover,
+div[class*="st-key-login_google"] button:hover,
+.st-key-reg_google button:hover,
+div[class*="st-key-reg_google"] button:hover {
+    background-color: #F8F9FE !important;
+    background: #F8F9FE !important;
+    border-color: #B5BCEE !important;
+}
+
+.st-key-login_google button::before,
+.st-key-reg_google button::before {
+    content: "";
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    margin-right: 8px;
+    vertical-align: middle;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234285F4' d='M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z'/%3E%3Cpath fill='%2334A853' d='M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z'/%3E%3Cpath fill='%23FBBC05' d='M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z'/%3E%3Cpath fill='%23EA4335' d='M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.st-key-login_google button p,
+.st-key-login_google button span,
+.st-key-reg_google button p,
+.st-key-reg_google button span {
+    color: #1F2340 !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+/* Bottom Account Switch Row */
+.sm-auth-switch-prompt {
+    font-size: 12.5px !important;
+    color: #64748B !important;
+    text-align: right !important;
+    margin: 0 !important;
+    line-height: 26px !important;
+    font-family: var(--font-body) !important;
+    white-space: nowrap !important;
+    padding-right: 2px !important;
+}
+
+.st-key-login_switch_to_reg,
+.st-key-reg_switch_to_login,
+div[class*="st-key-login_switch_to_reg"],
+div[class*="st-key-reg_switch_to_login"] {
+    text-align: left !important;
+}
+
+.st-key-login_switch_to_reg button,
+.st-key-login_switch_to_reg button[kind="secondary"],
+.st-key-login_switch_to_reg button:hover,
+.st-key-login_switch_to_reg button:focus,
+.st-key-login_switch_to_reg button:active,
+div[class*="st-key-login_switch_to_reg"] button,
+div[class*="st-key-login_switch_to_reg"] button[kind="secondary"],
+.st-key-reg_switch_to_login button,
+.st-key-reg_switch_to_login button[kind="secondary"],
+.st-key-reg_switch_to_login button:hover,
+.st-key-reg_switch_to_login button:focus,
+.st-key-reg_switch_to_login button:active,
+div[class*="st-key-reg_switch_to_login"] button,
+div[class*="st-key-reg_switch_to_login"] button[kind="secondary"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #5B4EE8 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    padding: 0 !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    line-height: 26px !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+    width: auto !important;
+}
+
+.st-key-login_switch_to_reg button:hover,
+div[class*="st-key-login_switch_to_reg"] button:hover,
+.st-key-reg_switch_to_login button:hover,
+div[class*="st-key-reg_switch_to_login"] button:hover {
+    text-decoration: underline !important;
+    color: #4A3FD0 !important;
+    background: transparent !important;
+}
+
+.st-key-login_switch_to_reg button p,
+.st-key-login_switch_to_reg button span,
+.st-key-reg_switch_to_login button p,
+.st-key-reg_switch_to_login button span {
+    color: #5B4EE8 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+}
+
+/* 8. Responsive Styles */
+@media (max-width: 820px) {
+    .st-key-sm_header_inner,
+    div[class*="st-key-sm_header_inner"] {
+        padding: 8px 16px !important;
+    }
+
+    .st-key-sm_hero_container,
+    div[class*="st-key-sm_hero_container"] {
+        padding: 0 16px !important;
+    }
+
+    .sm-hero-heading {
+        font-size: 32px !important;
+        letter-spacing: -0.02em !important;
+        line-height: 1.15 !important;
+    }
+
+    .sm-hero-desc {
+        font-size: 15px !important;
+        max-width: 100% !important;
+    }
+
+    .sm-hero-img {
+        max-width: 290px !important;
+        margin-top: 14px !important;
+    }
+
+    .st-key-sm_login_card_wrap,
+    .st-key-sm_reg_card_wrap {
+        padding: 18px 16px 14px 16px !important;
+    }
+}
